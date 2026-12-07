@@ -12,7 +12,7 @@ export default function SiteNav() {
   // The page being viewed: 'home' for /, otherwise the first part of the path (a category slug or 'about').
   const pathname = usePathname();
   const activeKey = pathname.split('/')[1] || 'home';
-  // The subtabs grouped under "Portfolio" in the menu.
+  // The subtabs grouped under "My Work" in the menu.
   const onServicePage = categories.some((category) => category.slug === activeKey);
   const router = useRouter();
   const [hoverKey, setHoverKey] = useState(null);
@@ -22,8 +22,8 @@ export default function SiteNav() {
   const visibleRef = useRef(false);
   // Phones show a menu button instead of the row of links; this is whether its dropdown is open.
   const [menuOpen, setMenuOpen] = useState(false);
-  // Whether the Portfolio dropdown was opened by a tap or click (hovering opens it without this),
-  // and whether the Portfolio group in the phone menu is expanded.
+  // Whether the My Work dropdown was opened by a tap or click (hovering opens it without this),
+  // and whether the My Work group in the phone menu is expanded.
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(onServicePage);
   const headerRef = useRef(null);
@@ -82,7 +82,7 @@ export default function SiteNav() {
     setServicesOpen(false);
   }, [pathname]);
 
-  // A tapped-open Portfolio dropdown closes on a tap elsewhere or the Escape key.
+  // A tapped-open My Work dropdown closes on a tap elsewhere or the Escape key.
   useEffect(() => {
     if (!servicesOpen) return undefined;
     const onKey = (event) => {
@@ -160,7 +160,7 @@ export default function SiteNav() {
             onError={() => setWordmarkFailed(true)}
           />
         )}
-        <span className="tagline">Video Production</span>
+        <span className="tagline">Video Production Portfolio</span>
       </Link>
       <nav
         ref={navRef}
@@ -169,7 +169,7 @@ export default function SiteNav() {
         onMouseLeave={() => setHoverKey(null)}
       >
         {item('home', '/', 'Home')}
-        {/* "Portfolio" opens a dropdown of the video subtabs on hover, keyboard focus, or a tap
+        {/* "My Work" opens a dropdown of the video subtabs on hover, keyboard focus, or a tap
             (touch screens have no hover). */}
         <div
           className={`nav-services${servicesOpen ? ' open' : ''}`}
@@ -189,7 +189,7 @@ export default function SiteNav() {
             onFocus={() => setHoverKey('services')}
             onBlur={() => setHoverKey(null)}
           >
-            Portfolio
+            My Work
           </button>
           <div className="nav-dropdown">
             <div className="nav-dropdown-list">
@@ -218,7 +218,7 @@ export default function SiteNav() {
       </nav>
       <nav id="mobile-menu" className={`mobile-menu${menuOpen ? ' open' : ''}`} aria-label="Site" hidden={!menuOpen}>
         {mobileLink('home', '/', 'Home')}
-        {/* Tapping Portfolio shows or hides the video subtabs underneath it. */}
+        {/* Tapping My Work shows or hides the video subtabs underneath it. */}
         <button
           type="button"
           className={`mobile-services${onServicePage ? ' active' : ''}${mobileServicesOpen ? ' open' : ''}`}
@@ -226,7 +226,7 @@ export default function SiteNav() {
           aria-controls="mobile-services-list"
           onClick={() => setMobileServicesOpen((open) => !open)}
         >
-          Portfolio
+          My Work
           <span className="mobile-services-icon" aria-hidden="true" />
         </button>
         <div id="mobile-services-list" className="mobile-services-list" hidden={!mobileServicesOpen}>
