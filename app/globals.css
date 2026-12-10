@@ -1338,3 +1338,18 @@ a {
     margin-bottom: 8px;
   }
 }
+
+/* Phones: half the space between Featured Projects, Recent Projects and the contact details. */
+@media (max-width: 600px) {
+  .recent-projects + .recent-projects {
+    margin-top: 26px;
+  }
+
+  .contact-bar {
+    padding-top: 14px;
+  }
+
+  .recent-projects + .contact-bar::before {
+    margin: 28px auto 21px;
+  }
+}
