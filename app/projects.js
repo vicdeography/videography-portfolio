@@ -220,6 +220,23 @@ const RECENT = [
   ['sports', "Men's Soccer: Loyola vs Northwestern"],
 ];
 
+// The home page's "Featured Projects" row, left to right, listed the same way.
+const FEATURED = [
+  ['brand-videos', 'Lakeside Brazilian Jiu-Jitsu'],
+  ['sports', "Men's Soccer: Loyola vs UChicago"],
+  ['podcasts', 'Traffic Tech'],
+  ['podcasts', 'Anti Cruelty Center'],
+  ['miscellaneous', 'The Staring Contest'],
+];
+
+function pick(list) {
+  return list.map(([slug, title]) => projects[slug].find((project) => project.title === title)).filter(Boolean);
+}
+
 export function getRecentProjects() {
-  return RECENT.map(([slug, title]) => projects[slug].find((project) => project.title === title)).filter(Boolean);
+  return pick(RECENT);
+}
+
+export function getFeaturedProjects() {
+  return pick(FEATURED);
 }

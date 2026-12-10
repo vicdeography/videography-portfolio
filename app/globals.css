@@ -666,6 +666,11 @@ a {
   padding-top: 12px;
 }
 
+/* Space between the Featured and Recent rows. */
+.recent-projects + .recent-projects {
+  margin-top: 64px;
+}
+
 /* The heading lines up with the left edge of the first video. */
 .recent-projects > .contact-heading {
   text-align: left;
