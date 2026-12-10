@@ -664,7 +664,16 @@ a {
    shoot date. About two and a half fit across on larger screens; arrows or a swipe move along. */
 .recent-projects {
   padding-top: 12px;
-  text-align: center;
+}
+
+/* Space between the Featured and Recent rows. */
+.recent-projects + .recent-projects {
+  margin-top: 64px;
+}
+
+/* The heading lines up with the left edge of the first video. */
+.recent-projects > .contact-heading {
+  text-align: left;
 }
 
 .recent-carousel {
@@ -768,12 +777,19 @@ a {
 
 /* Wide screens: the row runs wider than the page column, like the contact row. */
 @media (min-width: 601px) {
-  .recent-carousel {
+  .recent-projects {
     --carousel-w: min(1400px, calc(100vw - 120px));
-    --card-w: calc((var(--carousel-w) - 48px) / 2.5);
+  }
+
+  .recent-carousel,
+  .recent-projects > .contact-heading {
     width: var(--carousel-w);
     margin-left: 50%;
     translate: -50% 0;
+  }
+
+  .recent-carousel {
+    --card-w: calc((var(--carousel-w) - 48px) / 2.5);
   }
 }
 

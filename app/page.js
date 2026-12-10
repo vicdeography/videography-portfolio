@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import ContactForm from './ContactForm';
 import ProjectVideo from './ProjectVideo';
-import { getRecentProjects } from './projects';
+import { getFeaturedProjects, getRecentProjects } from './projects';
 import RecentCarousel from './RecentCarousel';
 import ReelVideo from './ReelVideo';
 import Reveal from './Reveal';
@@ -40,6 +40,30 @@ const STRUCTURED_DATA = {
   ],
 };
 
+// A titled carousel of projects, each with its title and shoot date.
+function ProjectRow({ id, title, projects }) {
+  return (
+    <Reveal as="section" className="recent-projects" aria-labelledby={`${id}-heading`}>
+      <h2 id={`${id}-heading`} className="contact-heading">
+        {title}
+      </h2>
+      <RecentCarousel>
+        {projects.map((project) => (
+          <article key={project.title} className="recent-item">
+            {project.youtube ? (
+              <YouTubeLink href={project.youtube} poster={project.poster} title={project.title} />
+            ) : (
+              <ProjectVideo src={project.video} poster={project.poster} title={project.title} />
+            )}
+            <h3>{project.title}</h3>
+            {project.date && <p>{project.date}</p>}
+          </article>
+        ))}
+      </RecentCarousel>
+    </Reveal>
+  );
+}
+
 export default function HomePage() {
   return (
     <main className="dark-layout">
@@ -54,23 +78,9 @@ export default function HomePage() {
 
       <div className="dark-page">
         <div className="page-shell">
-          {/* A sideways-scrolling row of the latest projects. */}
-          <Reveal as="section" className="recent-projects" aria-labelledby="recent-heading">
-            <h2 id="recent-heading" className="contact-heading">Recent Projects</h2>
-            <RecentCarousel>
-              {getRecentProjects().map((project) => (
-                <article key={project.title} className="recent-item">
-                  {project.youtube ? (
-                    <YouTubeLink href={project.youtube} poster={project.poster} title={project.title} />
-                  ) : (
-                    <ProjectVideo src={project.video} poster={project.poster} title={project.title} />
-                  )}
-                  <h3>{project.title}</h3>
-                  {project.date && <p>{project.date}</p>}
-                </article>
-              ))}
-            </RecentCarousel>
-          </Reveal>
+          {/* Sideways-scrolling rows of hand-picked and latest projects. */}
+          <ProjectRow id="featured" title="Featured Projects" projects={getFeaturedProjects()} />
+          <ProjectRow id="recent" title="Recent Projects" projects={getRecentProjects()} />
 
           <Reveal as="section" id="contact" className="contact-bar">
             <h2 className="contact-heading">Contact Information</h2>

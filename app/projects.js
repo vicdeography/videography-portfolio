@@ -6,6 +6,7 @@ import lisbonAtDuskPoster from '../public/projects/lisbon-at-dusk.jpg';
 import lucSoccerPoster from '../public/projects/luc-soccer-huddle.jpg';
 import loyolaWcsPoster from '../public/projects/loyola-wcs-vs-northwestern.jpg';
 import loyolaMvbPoster from '../public/projects/loyola-mvb-home-tournament.jpg';
+import mcgriddlePoster from '../public/projects/the-mcgriddle-movie.jpg';
 import takedaPoster from '../public/projects/takeda-impact-deliveries.jpg';
 import phiSigPoster from '../public/projects/phi-sigma-sigma-recruitment.jpg';
 import loyolaMcsNorthwesternPoster from '../public/projects/loyola-mcs-vs-northwestern.jpg';
@@ -72,6 +73,13 @@ export const projects = {
     },
   ],
   miscellaneous: [
+    {
+      video: 'https://yruexne8z4cwufst.public.blob.vercel-storage.com/The%20McGriddle%20Movie%20h264.mov',
+      poster: mcgriddlePoster.src,
+      title: 'The McGriddle Movie',
+      date: 'December 2026',
+      description: 'A short student film about an omnipotent McGriddle. Shot on a Canon XA75.',
+    },
     {
       video: 'https://yruexne8z4cwufst.public.blob.vercel-storage.com/Lisbon%20video.mov',
       poster: lisbonAtDuskPoster.src,
@@ -205,13 +213,30 @@ export function getProjects(slug) {
 
 // The home page's "Recent Projects" row, left to right: [subtab, title] of projects listed above.
 const RECENT = [
+  ['miscellaneous', 'The McGriddle Movie'],
   ['sports', "Men's Volleyball: Loyola Home Tournament"],
   ['brand-videos', 'Takeda Impact Deliveries'],
   ['brand-videos', 'Phi Sigma Sigma 2027 Recruitment Video'],
   ['sports', "Men's Soccer: Loyola vs Northwestern"],
-  ['sports', "Men's Soccer: Loyola vs UChicago"],
 ];
 
+// The home page's "Featured Projects" row, left to right, listed the same way.
+const FEATURED = [
+  ['brand-videos', 'Lakeside Brazilian Jiu-Jitsu'],
+  ['sports', "Men's Soccer: Loyola vs UChicago"],
+  ['podcasts', 'Traffic Tech'],
+  ['podcasts', 'Anti Cruelty Center'],
+  ['miscellaneous', 'The Staring Contest'],
+];
+
+function pick(list) {
+  return list.map(([slug, title]) => projects[slug].find((project) => project.title === title)).filter(Boolean);
+}
+
 export function getRecentProjects() {
-  return RECENT.map(([slug, title]) => projects[slug].find((project) => project.title === title)).filter(Boolean);
+  return pick(RECENT);
+}
+
+export function getFeaturedProjects() {
+  return pick(FEATURED);
 }
