@@ -104,7 +104,8 @@ export const projects = {
       poster: rosePoster.src,
       title: 'Would You Take a Rose From a Stranger?',
       date: 'December 2026',
-      description: 'Passing out roses to people on their way to work to make their day. Shot on Sony Fx30.',
+      description: 
+        'A short Nice & Cozy episode about passing out roses to people on their way to work in order to make their day. Shot on Sony Fx30.',
     },
     {
       youtube: 'https://www.youtube.com/watch?v=I_ilD6WphnA',
