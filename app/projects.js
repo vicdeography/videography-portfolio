@@ -7,6 +7,7 @@ import lucSoccerPoster from '../public/projects/luc-soccer-huddle.jpg';
 import loyolaWcsPoster from '../public/projects/loyola-wcs-vs-northwestern.jpg';
 import loyolaMvbPoster from '../public/projects/loyola-mvb-home-tournament.jpg';
 import mcgriddlePoster from '../public/projects/the-mcgriddle-movie.jpg';
+import rosePoster from '../public/projects/podcast-rose-from-a-stranger.jpg';
 import takedaPoster from '../public/projects/takeda-impact-deliveries.jpg';
 import phiSigPoster from '../public/projects/phi-sigma-sigma-recruitment.jpg';
 import loyolaMcsNorthwesternPoster from '../public/projects/loyola-mcs-vs-northwestern.jpg';
@@ -98,6 +99,13 @@ export const projects = {
     },
   ],
   podcasts: [
+    {
+      youtube: 'https://www.youtube.com/watch?v=aUF9WoL3zSA',
+      poster: rosePoster.src,
+      title: 'Would You Take a Rose From a Stranger?',
+      date: 'December 2026',
+      description: 'Passing out roses to people on their way to work to make their day. Shot on Sony Fx30.',
+    },
     {
       youtube: 'https://www.youtube.com/watch?v=I_ilD6WphnA',
       poster: trafficTechPoster.src,
@@ -213,11 +221,11 @@ export function getProjects(slug) {
 
 // The home page's "Recent Projects" row, left to right: [subtab, title] of projects listed above.
 const RECENT = [
+  ['podcasts', 'Would You Take a Rose From a Stranger?'],
   ['miscellaneous', 'The McGriddle Movie'],
   ['sports', "Men's Volleyball: Loyola Home Tournament"],
   ['brand-videos', 'Takeda Impact Deliveries'],
   ['brand-videos', 'Phi Sigma Sigma 2027 Recruitment Video'],
-  ['sports', "Men's Soccer: Loyola vs Northwestern"],
 ];
 
 // The home page's "Featured Projects" row, left to right, listed the same way.
