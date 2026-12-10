@@ -1353,3 +1353,10 @@ a {
     margin: 28px auto 21px;
   }
 }
+
+/* Phones: the Contact Information heading lines up on the left with the details below it. */
+@media (max-width: 760px) {
+  .contact-bar > .contact-heading {
+    text-align: left;
+  }
+}
