@@ -434,7 +434,7 @@ a {
   color: rgba(221, 213, 195, 0.55);
 }
 
-/* Subtabs with more than one project: two videos per row, title underneath each.
+/* Subtabs with more than one project: two videos per row (three on wide screens), title underneath each.
    Phones keep the one-per-row stack set in the max-width: 560px block. */
 @media (min-width: 561px) {
   .project-grid {
@@ -446,12 +446,38 @@ a {
 
   .project-grid .project-row {
     grid-template-columns: minmax(0, 1fr);
+    /* Keep each title right under its video even when a neighbour's text runs longer. */
+    align-content: start;
     gap: 16px;
   }
 
   .project-grid .project-text h3 {
     margin: 0 0 8px;
     font-size: 1.15rem;
+  }
+}
+
+/* Wide screens: three videos per row. */
+@media (min-width: 901px) {
+  /* Break out of the 1100px page column so the three videos get more room. */
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 36px;
+    width: min(1560px, calc(100vw - 64px));
+    margin-left: 50%;
+    translate: -50% 0;
+  }
+
+  .project-grid .project-text h3 {
+    font-size: 1.2rem;
+  }
+
+  .project-grid .project-text p {
+    font-size: 0.95rem;
+  }
+
+  .project-grid .project-text .project-date {
+    font-size: 0.72rem;
   }
 }
 
