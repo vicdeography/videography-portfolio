@@ -459,21 +459,25 @@ a {
 
 /* Wide screens: three videos per row. */
 @media (min-width: 901px) {
+  /* Break out of the 1100px page column so the three videos get more room. */
   .project-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 28px;
+    column-gap: 36px;
+    width: min(1560px, calc(100vw - 64px));
+    margin-left: 50%;
+    translate: -50% 0;
   }
 
   .project-grid .project-text h3 {
-    font-size: 1.05rem;
+    font-size: 1.2rem;
   }
 
   .project-grid .project-text p {
-    font-size: 0.85rem;
+    font-size: 0.95rem;
   }
 
   .project-grid .project-text .project-date {
-    font-size: 0.68rem;
+    font-size: 0.72rem;
   }
 }
 
