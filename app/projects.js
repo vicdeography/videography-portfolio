@@ -19,6 +19,7 @@ import danielFabikovicPoster from '../public/projects/podcast-daniel-fabikovic.j
 import thriftingChicagoPoster from '../public/projects/podcast-thrifting-chicago.jpg';
 import neeqPoster from '../public/projects/podcast-neeq.jpg';
 import jOnyxPoster from '../public/projects/podcast-j-onyx.jpg';
+import trafficTechPromoPoster from '../public/projects/traffic-tech-promo.jpg';
 
 // Real projects for each subtab, in display order. Each one can have:
 //   video:       URL of the video file (an MP4 or H.264 .mov in the public Vercel Blob store)
@@ -32,6 +33,14 @@ import jOnyxPoster from '../public/projects/podcast-j-onyx.jpg';
 
 export const projects = {
   'brand-videos': [
+    {
+      video: '/videos/traffic-tech-promo.mp4',
+      poster: trafficTechPromoPoster.src,
+      title: 'Traffic Tech - Nice and Cozy Promo',
+      date: 'October 2026',
+      description:
+        "Short promo of logistics company Traffic Tech's interview with the Nice and Cozy Podcast. Shot on SONY Fx30.",
+    },
     {
       video: 'https://yruexne8z4cwufst.public.blob.vercel-storage.com/Takeda%20Video%20h264.mov',
       poster: takedaPoster.src,
@@ -225,8 +234,8 @@ const RECENT = [
   ['podcasts', 'Would You Take a Rose From a Stranger?'],
   ['miscellaneous', 'The McGriddle Movie'],
   ['sports', "Men's Volleyball: Loyola Home Tournament"],
+  ['brand-videos', 'Traffic Tech - Nice and Cozy Promo'],
   ['brand-videos', 'Takeda Impact Deliveries'],
-  ['brand-videos', 'Phi Sigma Sigma 2027 Recruitment Video'],
 ];
 
 // The home page's "Featured Projects" row, left to right, listed the same way.
