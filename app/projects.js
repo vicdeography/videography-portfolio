@@ -36,7 +36,7 @@ export const projects = {
     {
       video: '/videos/traffic-tech-promo.mp4',
       poster: trafficTechPromoPoster.src,
-      title: 'Traffic Tech with Nice & Cozy',
+      title: 'Traffic Tech Trailer',
       date: 'October 2026',
       description:
         "Short promo of logistics company Traffic Tech's interview with the Nice and Cozy Podcast. Shot on SONY Fx30.",
@@ -234,7 +234,7 @@ const RECENT = [
   ['podcasts', 'Would You Take a Rose From a Stranger?'],
   ['miscellaneous', 'The McGriddle Movie'],
   ['sports', "Men's Volleyball: Loyola Home Tournament"],
-  ['brand-videos', 'Traffic Tech with Nice & Cozy'],
+  ['brand-videos', 'Traffic Tech Trailer'],
   ['brand-videos', 'Takeda Impact Deliveries'],
 ];
 
