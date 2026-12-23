@@ -7,6 +7,7 @@ import lucSoccerPoster from '../public/projects/luc-soccer-huddle.jpg';
 import loyolaWcsPoster from '../public/projects/loyola-wcs-vs-northwestern.jpg';
 import loyolaMvbPoster from '../public/projects/loyola-mvb-home-tournament.jpg';
 import mcgriddlePoster from '../public/projects/the-mcgriddle-movie.jpg';
+import georgeParetiPoster from '../public/projects/podcast-george-pareti.jpg';
 import rosePoster from '../public/projects/podcast-rose-from-a-stranger.jpg';
 import takedaPoster from '../public/projects/takeda-impact-deliveries.jpg';
 import phiSigPoster from '../public/projects/phi-sigma-sigma-recruitment.jpg';
@@ -108,6 +109,14 @@ export const projects = {
     },
   ],
   podcasts: [
+    {
+      youtube: 'https://www.youtube.com/watch?v=sAiDS4tkMDc',
+      poster: georgeParetiPoster.src,
+      title: 'FTY Chicago: George Pareti',
+      date: 'December 2026',
+      description:
+        'Nice & Cozy Podcast episode featuring George Pareti, the founder of "For the Youth Chicago." Shot with SONY Fx30.',
+    },
     {
       youtube: 'https://www.youtube.com/watch?v=aUF9WoL3zSA',
       poster: rosePoster.src,
@@ -231,11 +240,11 @@ export function getProjects(slug) {
 
 // The home page's "Recent Projects" row, left to right: [subtab, title] of projects listed above.
 const RECENT = [
+  ['podcasts', 'FTY Chicago: George Pareti'],
   ['podcasts', 'Would You Take a Rose From a Stranger?'],
   ['miscellaneous', 'The McGriddle Movie'],
   ['sports', "Men's Volleyball: Loyola Home Tournament"],
   ['brand-videos', 'Traffic Tech Trailer'],
-  ['brand-videos', 'Takeda Impact Deliveries'],
 ];
 
 // The home page's "Featured Projects" row, left to right, listed the same way.
